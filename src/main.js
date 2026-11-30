@@ -1,7 +1,7 @@
 const NAV = [
   { href: "/", label: "Home", id: "home" },
   { href: "/#about", label: "About", id: "about" },
-  { href: "/#next-meet", label: "Conference", id: "conference" },
+  { href: "/#next-meet", label: "Conferences", id: "conference" },
   { href: "/#speakers", label: "Speakers", id: "speakers" },
   { href: "/#contact", label: "Contact", id: "contact" },
 ];
@@ -95,7 +95,7 @@ function renderChrome() {
         <h2>Quick links</h2>
         <ul>
           <li><a href="/#about">${icon("about")}About</a></li>
-          <li><a href="/#next-meet">${icon("conference")}Conference</a></li>
+          <li><a href="/#next-meet">${icon("conference")}Conferences</a></li>
           <li><a href="/speakers.html">${icon("speakers")}Speakers</a></li>
           <li><a href="/#contact">${icon("contact")}Contact Us</a></li>
         </ul>

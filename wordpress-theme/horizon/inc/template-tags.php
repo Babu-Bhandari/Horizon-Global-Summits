@@ -429,7 +429,7 @@ function hohorizon_primary_fallback() {
 	$items = array(
 		array('Home', '', array()),
 		array('About', 'about', array()),
-		array('Conference', 'next-meet', array()),
+		array('Conferences', 'next-meet', array()),
 		array('Speakers', 'speakers', array()),
 		array('Contact', 'contact', array()),
 	);
@@ -437,7 +437,7 @@ function hohorizon_primary_fallback() {
 		$url = $item[1] === '' ? home_url('/') : hohorizon_page_url($item[1]);
 		$anchors = array(
 			'About'      => '#about',
-			'Conference' => '#next-meet',
+			'Conferences' => '#next-meet',
 			'Speakers'   => '#speakers',
 			'Partners'   => '#partners',
 			'Contact'    => '#contact',
@@ -459,13 +459,13 @@ function hohorizon_primary_fallback() {
 }
 
 /**
- * Footer quick links: About, Conference, Speakers, Contact Us.
+ * Footer quick links: About, Conferences, Speakers, Contact Us.
  */
 function hohorizon_footer_quick_fallback() {
 	hohorizon_link_list(
 		array(
-			'About'      => '#about',
-			'Conference' => '#next-meet',
+			'About'       => '#about',
+			'Conferences' => '#next-meet',
 			'Speakers'   => 'speakers',
 			'Contact Us' => '#contact',
 		)
@@ -478,7 +478,7 @@ function hohorizon_footer_quick_fallback() {
 function hohorizon_footer_explore_fallback() {
 	hohorizon_link_list(
 		array(
-			'Conference'             => '#next-meet',
+			'Conferences'            => '#next-meet',
 			'Programme'              => 'programme',
 			'Speakers'               => 'speakers',
 			'Partners'               => '#partners',
@@ -578,14 +578,15 @@ function hohorizon_rewrite_legacy_menu_urls($items) {
 	$has_conference = false;
 	foreach ($kept as $item) {
 		$label = strtolower(trim(wp_strip_all_tags($item->title)));
-		if ($label === 'conference') {
+		if ($label === 'conference' || $label === 'conferences') {
 			$has_conference = true;
+			$item->title    = 'Conferences';
 			$item->url      = home_url('/') . '#next-meet';
 		}
 	}
 	if (!$has_conference) {
 		$conference             = new stdClass();
-		$conference->title      = 'Conference';
+		$conference->title      = 'Conferences';
 		$conference->url        = home_url('/') . '#next-meet';
 		$conference->classes    = array();
 		$conference->ID         = 0;
@@ -620,6 +621,7 @@ function hohorizon_nav_href($title, $url, $depth = 0) {
 		'about'      => '#about',
 		'about us'   => '#about',
 		'conference' => '#next-meet',
+		'conferences' => '#next-meet',
 		'speakers'   => '#speakers',
 		'partners'   => '#partners',
 		'contact'    => '#contact',
@@ -950,6 +952,7 @@ function hohorizon_menu_icon($label) {
 		'about'                 => 'about',
 		'about us'              => 'about',
 		'conference'            => 'conference',
+		'conferences'           => 'conference',
 		'our mission'           => 'mission',
 		'agenda'                => 'programme',
 		'programme'             => 'programme',

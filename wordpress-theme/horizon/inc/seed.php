@@ -403,7 +403,7 @@ function hohorizon_seed_menus($pages) {
 			array(
 				array('Home', 0, array(), home_url('/')),
 				array('About', 0, array(), home_url('/') . '#about'),
-				array('Conference', 0, array(), home_url('/') . '#next-meet'),
+				array('Conferences', 0, array(), home_url('/') . '#next-meet'),
 				array('Speakers', 0, array(), home_url('/') . '#speakers'),
 				array('Contact', 0, array(), home_url('/') . '#contact'),
 			)
@@ -413,7 +413,7 @@ function hohorizon_seed_menus($pages) {
 		$locations['footer_quick'] = hohorizon_menu(
 			'Footer quick links',
 			array(
-				array('Conference', 0, array(), home_url('/') . '#next-meet'),
+				array('Conferences', 0, array(), home_url('/') . '#next-meet'),
 			)
 		);
 	}
@@ -421,7 +421,7 @@ function hohorizon_seed_menus($pages) {
 		$locations['footer_explore'] = hohorizon_menu(
 			'Footer explore',
 			array(
-				array('Conference', 0, array(), home_url('/') . '#next-meet'),
+				array('Conferences', 0, array(), home_url('/') . '#next-meet'),
 				array('Programme', $pages['programme'], array()),
 				array('Speakers', $pages['speakers'], array()),
 				array('Partners', 0, array(), home_url('/') . '#partners'),
